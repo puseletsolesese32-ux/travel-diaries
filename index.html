@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Travel Diaries - Save your journeys, photos, notes and favourite destinations.">
+
+    <title>Travel Diaries | Every Journey Tells a Story</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Our CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-icon">✈</span>
+            Travel Diaries<span class="logo-dot">.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#trips">My Trips</a>
+            <a href="#map-section">Explore Map</a>
+            <a href="#memories">Memories</a>
+        </nav>
+
+        <a href="#add-trip" class="nav-button">+ Add a Trip</a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <span class="eyebrow">YOUR PERSONAL TRAVEL JOURNAL</span>
+
+                <h1>
+                    Every journey<br>
+                    tells a <span>story.</span>
+                </h1>
+
+                <p>
+                    Collect moments, capture places and keep your
+                    favourite travel memories alive. Your adventures
+                    deserve a beautiful place to live.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#add-trip" class="primary-button">
+                        Start Your Journey →
+                    </a>
+
+                    <a href="#trips" class="secondary-button">
+                        Explore Memories
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong id="trip-count">0</strong>
+                        <span>Trips recorded</span>
+                    </div>
+
+                    <div>
+                        <strong id="place-count">0</strong>
+                        <span>Places explored</span>
+                    </div>
+
+                    <div>
+                        <strong id="photo-count">0</strong>
+                        <span>Photos saved</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="image-label">
+                    <span>✦</span>
+                    Memories worth keeping
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Featured Introduction -->
+        <section class="section-heading" id="trips">
+
+            <div>
+                <span class="eyebrow">YOUR ADVENTURES</span>
+                <h2>Collected moments</h2>
+                <p>Every destination has a story. Here's where yours begin.</p>
+            </div>
+
+            <a href="#add-trip" class="text-link">+ Add new adventure</a>
+
+        </section>
+
+        <!-- Trip Cards -->
+        <section class="trips-container">
+
+            <div class="trip-grid" id="trip-list">
+
+                <!-- JavaScript will display saved trips here -->
+
+            </div>
+
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">🌍</div>
+                <h3>Your adventure starts here</h3>
+                <p>You haven't recorded any trips yet. Add your first destination and start collecting memories.</p>
+                <a href="#add-trip" class="primary-button">Add your first trip →</a>
+            </div>
+
+        </section>
+
+        <!-- Add Trip Section -->
+        <section class="add-trip-section" id="add-trip">
+
+            <div class="form-intro">
+                <span class="eyebrow">A NEW ADVENTURE</span>
+                <h2>Let's save this memory.</h2>
+                <p>
+                    Tell us about your journey. Add the destination,
+                    upload your favourite photos and write down
+                    the moments you never want to forget.
+                </p>
+            </div>
+
+            <form id="trip-form" class="trip-form">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="trip-title">Trip title</label>
+                        <input
+                            type="text"
+                            id="trip-title"
+                            placeholder="e.g. A Weekend in Cape Town"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input
+                            type="text"
+                            id="destination"
+                            placeholder="e.g. Cape Town"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input
+                            type="text"
+                            id="country"
+                            placeholder="e.g. South Africa"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="start-date">Start date</label>
+                        <input type="date" id="start-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end-date">End date</label>
+                        <input type="date" id="end-date" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="trip-notes">Your travel story</label>
+                    <textarea
+                        id="trip-notes"
+                        rows="5"
+                        placeholder="What made this journey special? Share your favourite moments..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="trip-photos">Upload your travel photos</label>
+
+                    <div class="upload-area">
+                        <span class="upload-icon">📸</span>
+                        <p>Choose photos from your device</p>
+                        <span>JPG, PNG or WEBP</span>
+
+                        <input
+                            type="file"
+                            id="trip-photos"
+                            accept="image/jpeg,image/png,image/webp"
+                            multiple
+                        >
+                    </div>
+
+                    <div id="photo-preview" class="photo-preview"></div>
+                </div>
+
+                <button type="submit" class="primary-button submit-button">
+                    Save My Adventure →
+                </button>
+
+                <p id="form-message" class="form-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section" id="map-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR WORLD</span>
+                    <h2>Places I've explored</h2>
+                    <p>See where your adventures have taken you.</p>
+                </div>
+            </div>
+
+            <div id="travel-map"></div>
+
+            <p class="map-caption">
+                ✦ Your visited destinations will appear on this map.
+            </p>
+
+        </section>
+
+        <!-- Memories Section -->
+        <section class="memories-section" id="memories">
+
+            <div>
+                <span class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</span>
+                <h2>Worth remembering.</h2>
+                <p>
+                    The places may change, but the memories stay.
+                    Keep every adventure close to your heart.
+                </p>
+            </div>
+
+            <div id="memory-gallery" class="memory-gallery">
+                <!-- Uploaded travel photos will appear here -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">✈</span>
+            Travel Diaries<span class="logo-dot">.</span>
+        </a>
+
+        <p>Made for the memories that make life beautiful.</p>
+
+        <span>© 2026 Travel Diaries. Every journey tells a story.</span>
+
+    </footer>
+
+    <!-- Leaflet Map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Our JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
